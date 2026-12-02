@@ -1,7 +1,7 @@
+<?php 
 // Copiar este archivo como conexion.php
 // y completar los datos de acceso a MySQL.
 
-<?php 
 $host = '127.0.0.1';
 $puerto =3306;
 $baseDatos = 'tecnostock';
