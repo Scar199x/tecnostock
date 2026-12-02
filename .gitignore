@@ -1,0 +1,8 @@
+# Conexión local con contraseña
+/conexion.php
+
+# Configuración local del editor
+/.vscode/
+
+# Variables de entorno
+.env

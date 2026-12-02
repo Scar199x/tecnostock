@@ -1,0 +1,144 @@
+<?php 
+require_once __DIR__ . '/conexion.php';
+
+$busqueda = trim(filter_input(INPUT_GET, 'buscar')?? '');
+
+$sql = 'SELECT
+            p.id_producto,
+            p.codigo,
+            p.nombre,
+            c.nombre AS categoria,
+            p.precio,
+            p.stock_actual,
+            p.stock_minimo
+        FROM producto p
+        INNER JOIN categoria c
+            ON c.id_categoria = p.id_categoria';
+
+
+    if ($busqueda !== '') {
+    $sql .= ' WHERE p.nombre LIKE :nombre
+            Or p.codigo LIKE :codigo
+            OR c.nombre LIKE :categoria';
+            }
+
+$sql .=  ' ORDER BY p.id_producto DESC';
+
+$sentencia = $pdo ->prepare($sql);
+
+if ($busqueda !== '') {
+    $sentencia->execute([
+    'nombre' => '%' . $busqueda . '%',
+    'codigo' => '%' . $busqueda . '%',
+    'categoria' => '%' . $busqueda . '%',
+    ]);
+    } else {
+        $sentencia->execute();
+    }
+    
+    $productos = $sentencia->fetchAll();
+    ?>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Productos registrados | TecnoStock</title>
+</head>
+<body>
+    <h1>Productos registrados</h1>
+<form action="listar_productos.php" method="get">
+    <label for="buscar">Buscar por nombre, código o categoría:</label>
+
+    <input
+        type="search"
+        id="buscar"
+        name="buscar"
+        value="<?=  htmlspecialchars($busqueda, ENT_QUOTES, 'UTF-8') ?>"
+        >
+
+        <button type="submit">Buscar</button>
+        <a href="listar_productos.php">Ver todos</a>
+</form>
+<?php if (!$productos): ?>
+    <p>No se encontraron productos.</p>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['creado'])): ?>
+        <p>Producto guardado correctamente.</p>
+    <?php endif; ?>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Alerta de stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($productos as $producto): ?>
+                <tr>
+                    <td>
+                        <?= htmlspecialchars(
+                            $producto['codigo'],
+                            ENT_QUOTES,
+                            'UTF-8'
+                        ) ?>
+                    
+                    </td>
+                    <td>
+                        <?= htmlspecialchars(
+                            $producto['nombre'],
+                            ENT_QUOTES,
+                            'UTF-8'
+                        ) ?>
+                    </td>
+                    <td>
+                        <?= htmlspecialchars(
+                            $producto['categoria'],
+                            ENT_QUOTES,
+                            'UTF-8'
+                        ) ?>
+                    </td>
+                    <td>
+                        $<?= number_format(
+                            (float) $producto['precio'],
+                            2,
+                            ',',
+                            '.'
+                        ) ?>
+                    </td>
+                    <td>
+                        <?= (int) $producto['stock_actual'] ?>
+                    </td>
+                    <td>
+                        <?php if (
+                            $producto['stock_actual']
+                            < $producto['stock_minimo']
+                        ): ?>
+                            Stock bajo
+                        <?php else: ?>
+                            Disponible
+                        <?php endif; ?>
+                    </td>
+                    <td>
+                        <a href="editar_producto.php?id=<?=  (int) $producto['id_producto'] ?>">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <p>
+        <a href="nuevo_producto.php">Registrar otro producto</a>
+    </p>
+</body>
+</html>
