@@ -304,4 +304,133 @@ tbody tr:hover {
     background: #D2E5F4;
     color: #46345F;
 }
+/* Inicio de sesión */
+.acceso {
+    max-width: 460px;
+    margin: 48px auto;
+    padding: 32px;
+}
+
+.etiqueta-acceso {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 4px 12px;
+    background: #CDE6F5;
+    color: #354C60;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.acceso h1 {
+    margin-bottom: 10px;
+}
+
+.descripcion-acceso {
+    margin: 0 0 24px;
+    color: var(--texto-suave);
+}
+
+.formulario .campo {
+    margin-bottom: 20px;
+}
+
+.formulario label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+}
+
+.boton-ingresar {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.mensaje-error {
+    padding: 12px 14px;
+    background: #FBEAF0;
+    color: #923B5B;
+    border: 1px solid #E2BDCC;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .acceso {
+        margin: 28px auto;
+        padding: 24px;
+    }
+}
+/* Cabecera centrada en el inicio de sesión */
+.pagina-acceso .encabezado {
+    text-align: center;
+    padding: 28px 20px;
+}
+
+.pagina-acceso .acceso {
+    margin-top: 32px;
+}
+/* Formularios de productos */
+.ficha-formulario {
+    max-width: 700px;
+}
+
+.grupo-stock {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ayuda-formulario {
+    margin: 0;
+    padding: 12px 14px;
+    background: #E3EFF9;
+    color: #354C60;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .grupo-stock {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+.mensaje-exito {
+    padding: 12px 14px;
+    background: #E8F3ED;
+    color: #32664B;
+    border: 1px solid #BDD8C8;
+    border-radius: 8px;
+}
+/* Historial de movimientos */
+.movimiento-entrada {
+    background: #E8F3ED;
+    color: #32664B;
+}
+
+.movimiento-salida {
+    background: #FBEAF0;
+    color: #923B5B;
+}
+
+.fecha-movimiento {
+    white-space: nowrap;
+}
+
+.observacion-movimiento {
+    min-width: 160px;
+    max-width: 280px;
+    overflow-wrap: anywhere;
+}
+
+.historial-vacio {
+    margin-top: 24px;
+}
+
 

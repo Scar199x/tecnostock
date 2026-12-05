@@ -53,44 +53,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Iniciar sesión | TecnoStock</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
-    <h1>Iniciar sesión en TecnoStock</h1>
+<body class="pagina-acceso">
+    <header class="encabezado">
+        <div class="encabezado-interior">
+            <p class="marca">TecnoStock</p>
+            <p class="lema">Tu inventario, en orden</p>
+        </div>
+    </header>
 
-    <?php if ($error !== ''): ?>
-        <p role="alert">
-            <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
-        </p>
-    <?php endif; ?>
+    <main class="contenedor acceso">
+        <span class="etiqueta-acceso">Gestión de inventario</span>
 
-    <form action="iniciar_sesion.php" method="post">
-        <p>
-            <label for="correo">Correo:</label>
-
-            <input type="email"
-                   id="correo"
-                   name="correo"
-                   maxlength="150"
-                   autocomplete="username"
-                   required
-                   value="<?= htmlspecialchars(
-                       $correo,
-                       ENT_QUOTES,
-                       'UTF-8'
-                   ) ?>">
+        <h1>Iniciar sesión</h1>
+        <p class="descripcion-acceso">
+            Ingresa a tu cuenta para administrar tus productos
+            y movimientos de stock.
         </p>
 
-        <p>
-            <label for="clave">Contraseña:</label>
+        <?php if ($error !== ''): ?>
+            <p class="mensaje-error" role="alert">
+                <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+        <?php endif; ?>
 
-            <input type="password"
-                   id="clave"
-                   name="clave"
-                   autocomplete="current-password"
-                   required>
-        </p>
+        <form action="iniciar_sesion.php"
+              method="post"
+              class="formulario">
+            <div class="campo">
+                <label for="correo">Correo electrónico</label>
+                <input type="email"
+                       id="correo"
+                       name="correo"
+                       maxlength="150"
+                       autocomplete="username"
+                       placeholder="Ingresa tu correo"
+                       required
+                       value="<?= htmlspecialchars(
+                           $correo,
+                           ENT_QUOTES,
+                           'UTF-8'
+                       ) ?>">
+            </div>
 
-        <button type="submit">Ingresar</button>
-    </form>
+            <div class="campo">
+                <label for="clave">Contraseña</label>
+                <input type="password"
+                       id="clave"
+                       name="clave"
+                       autocomplete="current-password"
+                       placeholder="Ingresa tu contraseña"
+                       required>
+            </div>
+
+            <button type="submit" class="boton-ingresar">
+                Ingresar
+            </button>
+        </form>
+    </main>
 </body>
-</html> 
+</html>
+

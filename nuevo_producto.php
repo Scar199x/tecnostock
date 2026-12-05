@@ -2,38 +2,166 @@
 require_once __DIR__ . '/autenticacion.php';
 require_once __DIR__ . '/conexion.php';
 
-
-$categorias = $pdo->query('SELECT id_categoria, nombre FROM categoria ORDER BY nombre')->fetchAll();
+$categorias = $pdo->query(
+    'SELECT id_categoria, nombre
+     FROM categoria
+     WHERE estado = 1
+     ORDER BY nombre'
+)->fetchAll();
 ?>
 <!doctype html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <title>Nuevo producto | TecnoStock</title>
-    </head>
-    <body>
-        <h1>Nuevo producto</h1>
-        <form action="guardar_producto.php" method="post">
-            <p><label>Código: <input name="codigo" required></label></p>
-            <p><label>Nombre: <input name="nombre" required></label></p>
-            <p><label>Descripción: <textarea name="descripcion" required></textarea></label></p>
-            <p> 
-                <label>Categoría
-                    <select name="id_categoria" required>
-                        <option value="">Seleccione una categoría</option>
-                        <?php foreach ($categorias as $categoria): ?>
-                            <option value="<?= (int) $categoria['id_categoria'] ?>">
-                                <?= htmlspecialchars($categoria['nombre']) ?>
-                            </option>
-                            <?php endforeach;?>
-                    </select>
-                    </label>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nuevo producto | TecnoStock</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="encabezado-interior">
+            <p class="marca">TecnoStock</p>
+            <p class="lema">Tu inventario, en orden</p>
+        </div>
+    </header>
+
+    <main class="contenedor ficha-formulario">
+        <h1>Registrar producto</h1>
+        <p class="descripcion-acceso">
+            Completa los datos del nuevo producto.
+        </p>
+
+        <form action="guardar_producto.php"
+              method="post"
+              class="formulario"
+              id="formulario-producto">
+
+            <div class="campo">
+                <label for="codigo">Código</label>
+                <input id="codigo"
+                       name="codigo"
+                       maxlength="30"
+                       placeholder="Ejemplo: AUD-002"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input id="nombre"
+                       name="nombre"
+                       maxlength="100"
+                       placeholder="Ejemplo: Audífonos inalámbricos"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion"
+                          name="descripcion"
+                          required></textarea>
+            </div>
+
+            <div class="campo">
+                <label for="id_categoria">Categoría</label>
+                <select id="id_categoria"
+                        name="id_categoria"
+                        required>
+                    <option value="">Selecciona una categoría</option>
+
+                    <?php foreach ($categorias as $categoria): ?>
+                        <option value="<?= (int)$categoria['id_categoria'] ?>">
+                            <?= htmlspecialchars(
+                                $categoria['nombre'],
+                                ENT_QUOTES,
+                                'UTF-8'
+                            ) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="precio">Precio en pesos</label>
+                <input type="number"
+                       id="precio"
+                       name="precio"
+                       min="0"
+                       max="99999999.99"
+                       step="0.01"
+                       required>
+            </div>
+
+            <div class="grupo-stock">
+                <div class="campo">
+                    <label for="stock_actual">Stock inicial</label>
+                    <input type="number"
+                           id="stock_actual"
+                           name="stock_actual"
+                           min="0"
+                           max="2147483647"
+                           step="1"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="stock_minimo">Stock mínimo</label>
+                    <input type="number"
+                           id="stock_minimo"
+                           name="stock_minimo"
+                           min="0"
+                           max="2147483647"
+                           step="1"
+                           required>
+                </div>
+            </div>
+
+            <p class="ayuda-formulario">
+                Después del registro, modifica las existencias
+                mediante entradas y salidas.
             </p>
-            <p><label>Precio en pesos: <input type="number" name="precio" min="0" step="0.01" required></label></p>
-            <p><label>Stock actual: <input type="number" name="stock_actual" min="0" step="1" required></label></p>
-            <p><label>Stock minimo: <input type="number" name="stock_minimo" min="0" step="1" required></label></p>
-            <button type="submit">Guardar productos</button>
+
+            <div class="acciones-principales">
+                <button type="submit">Guardar producto</button>
+                <a href="listar_productos.php"
+                   class="boton boton-secundario">
+                    Volver al listado
+                </a>
+            </div>
         </form>
-        <p><a href="listar_productos.php">Volver al listado</a></p>
-    </body>
+    </main>
+
+    <script>
+        const formulario = document.getElementById('formulario-producto');
+
+        const camposTexto = formulario.querySelectorAll(
+            '[name="codigo"], [name="nombre"], [name="descripcion"]'
+        );
+
+        camposTexto.forEach(function (campo) {
+            campo.addEventListener('input', function () {
+                campo.setCustomValidity(
+                    campo.value.trim() === ''
+                        ? 'Completa este campo; no uses solo espacios.'
+                        : ''
+                );
+            });
+        });
+
+        formulario.addEventListener('submit', function (evento) {
+            camposTexto.forEach(function (campo) {
+                campo.value = campo.value.trim();
+
+                campo.setCustomValidity(
+                    campo.value === ''
+                        ? 'Completa este campo; no uses solo espacios.'
+                        : ''
+                );
+            });
+
+            if (!formulario.reportValidity()) {
+                evento.preventDefault();
+            }
+        });
+    </script>
+</body>
 </html>

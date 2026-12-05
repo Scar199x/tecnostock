@@ -25,83 +25,111 @@ $movimientos = $pdo->query(
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Historial de movimientos | TecnoStock</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-    <h1>Historial de movimientos</h1>
+    <header class="encabezado">
+        <div class="encabezado-interior">
+            <p class="marca">TecnoStock</p>
+            <p class="lema">Tu inventario, en orden</p>
+        </div>
+    </header>
 
-    <p>
-        <a href="nuevo_movimiento.php">Registrar entrada o salida</a>
-        |
-        <a href="listar_productos.php">Volver a productos</a>
-    </p>
+    <main class="contenedor">
+        <h1>Historial de movimientos</h1>
 
-    <?php if (!$movimientos): ?>
-        <p>No hay movimientos registrados.</p>
-    <?php else: ?>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Fecha y hora</th>
-                    <th>Código</th>
-                    <th>Producto</th>
-                    <th>Tipo</th>
-                    <th>Cantidad</th>
-                    <th>Usuario</th>
-                    <th>Observación</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($movimientos as $movimiento): ?>
-                    <tr>
-                        <td>
-                            <?= htmlspecialchars(
-                                $movimiento['fecha_hora'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars(
-                                $movimiento['codigo'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars(
-                                $movimiento['producto'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars(
-                                ucfirst($movimiento['tipo']),
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </td>
-                        <td>
-                            <?= (int)$movimiento['cantidad'] ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars(
-                                $movimiento['usuario'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars(
-                                $movimiento['observacion'] ?? '',
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    <?php endif; ?>
+        <p class="descripcion-acceso">
+            Consulta las entradas y salidas, junto con el usuario responsable.
+        </p>
+
+        <nav class="acciones-principales"
+             aria-label="Acciones del historial">
+            <a href="nuevo_movimiento.php" class="boton">
+                Registrar entrada o salida
+            </a>
+
+            <a href="listar_productos.php"
+               class="boton boton-secundario">
+                Volver a productos
+            </a>
+        </nav>
+
+        <?php if (!$movimientos): ?>
+            <p class="ayuda-formulario historial-vacio">
+                Todavía no hay movimientos registrados.
+            </p>
+        <?php else: ?>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Fecha y hora</th>
+                            <th scope="col">Código</th>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Cantidad</th>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Observación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($movimientos as $movimiento): ?>
+                            <tr>
+                                <td class="fecha-movimiento">
+                                    <?= htmlspecialchars(
+                                        $movimiento['fecha_hora'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+                                </td>
+                                <td>
+                                    <?= htmlspecialchars(
+                                        $movimiento['codigo'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+                                </td>
+                                <td>
+                                    <?= htmlspecialchars(
+                                        $movimiento['producto'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+                                </td>
+                                <td>
+                                    <span class="estado <?= $movimiento['tipo'] === 'entrada'
+                                        ? 'movimiento-entrada'
+                                        : 'movimiento-salida' ?>">
+                                        <?= htmlspecialchars(
+                                            ucfirst($movimiento['tipo']),
+                                            ENT_QUOTES,
+                                            'UTF-8'
+                                        ) ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <?= (int)$movimiento['cantidad'] ?>
+                                </td>
+                                <td>
+                                    <?= htmlspecialchars(
+                                        $movimiento['usuario'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+                                </td>
+                                <td class="observacion-movimiento">
+                                    <?= htmlspecialchars(
+                                        $movimiento['observacion'] ?? '',
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
+    </main>
 </body>
-</html>  
+</html>
