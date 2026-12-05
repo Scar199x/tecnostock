@@ -1,5 +1,7 @@
 <?php
+require_once __DIR__ . '/autenticacion.php';
 require_once __DIR__ . '/conexion.php';
+
 
 $idProducto = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 

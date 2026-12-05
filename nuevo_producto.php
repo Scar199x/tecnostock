@@ -1,5 +1,7 @@
 <?php
+require_once __DIR__ . '/autenticacion.php';
 require_once __DIR__ . '/conexion.php';
+
 
 $categorias = $pdo->query('SELECT id_categoria, nombre FROM categoria ORDER BY nombre')->fetchAll();
 ?>
