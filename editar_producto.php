@@ -9,7 +9,8 @@ if (!is_int($idProducto) || $idProducto < 1) {
 }
 
 $sentencia = $pdo->prepare(
-    'SELECT * FROM producto WHERE id_producto = :id'
+    'SELECT * FROM producto
+     WHERE id_producto = :id AND estado = 1'
 );
 
 $sentencia->execute(['id' => $idProducto]);

@@ -13,14 +13,17 @@ $sql = 'SELECT
             p.stock_minimo
         FROM producto p
         INNER JOIN categoria c
-            ON c.id_categoria = p.id_categoria';
+            ON c.id_categoria = p.id_categoria
+            WHERE p.estado = 1';
 
 
-    if ($busqueda !== '') {
-    $sql .= ' WHERE p.nombre LIKE :nombre
-            Or p.codigo LIKE :codigo
-            OR c.nombre LIKE :categoria';
-            }
+if ($busqueda !== '') {
+    $sql .= ' AND (
+        p.nombre LIKE :nombre
+        OR p.codigo LIKE :codigo
+        OR c.nombre LIKE :categoria
+    )';
+}
 
 $sql .=  ' ORDER BY p.id_producto DESC';
 
@@ -48,6 +51,9 @@ if ($busqueda !== '') {
 </head>
 <body>
     <h1>Productos registrados</h1>
+    <?php if (isset($_GET['desactivado'])): ?>
+    <p>Producto desactivado correctamente.</p>
+<?php endif; ?>
     <?php if (isset($_GET['actualizado'])): ?>
     <p>Producto actualizado correctamente.</p>
 <?php endif; ?>
@@ -130,11 +136,23 @@ if ($busqueda !== '') {
                             Disponible
                         <?php endif; ?>
                     </td>
-                    <td>
-                        <a href="editar_producto.php?id=<?=  (int) $producto['id_producto'] ?>">
-                            Editar
-                        </a>
-                    </td>
+                  <td>
+    <a href="editar_producto.php?id=<?= (int)$producto['id_producto'] ?>">
+        Editar
+    </a>
+
+    <form action="desactivar_producto.php"
+          method="post"
+          style="display: inline;"
+          onsubmit="return confirm('¿Deseas desactivar este producto?');">
+
+        <input type="hidden"
+               name="id_producto"
+               value="<?= (int)$producto['id_producto'] ?>">
+
+        <button type="submit">Desactivar</button>
+    </form>
+</td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
@@ -144,4 +162,4 @@ if ($busqueda !== '') {
         <a href="nuevo_producto.php">Registrar otro producto</a>
     </p>
 </body>
-</html>
+</html> 
