@@ -1,6 +1,11 @@
 <?php
-$stockActual = 10;
-$stockMinimo = 3;
+session_start();
 
-echo 'Unidades por encima del mínimo: ' . ($stockActual - $stockMinimo);
+if (isset($_SESSION['id_usuario'])) {
+    header('Location: listar_productos.php');
+} else {
+    header('Location: iniciar_sesion.php');
+}
+
+exit; 
 
