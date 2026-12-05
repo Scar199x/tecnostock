@@ -175,5 +175,11 @@ if ($busqueda !== '') {
     <p>
         <a href="nuevo_producto.php">Registrar otro producto</a>
     </p>
+    <p>
+    <a href="nuevo_movimiento.php">Registrar entrada o salida</a>
+</p>
+<p>
+    <a href="listar_movimientos.php">Ver historial de movimientos</a>
+</p> 
 </body>
 </html> 

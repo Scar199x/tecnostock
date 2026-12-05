@@ -105,12 +105,10 @@ $categorias = $pdo->query(
         </p>
 
         <p>
-            <label>Stock actual:
-                <input type="number" name="stock_actual"
-                       min="0" max="2147483647" step="1" required
-                       value="<?= (int) $producto['stock_actual'] ?>">
-            </label>
-        </p>
+    Stock actual: <?= (int)$producto['stock_actual'] ?>
+    <br>
+    <small>Para modificarlo, registra una entrada o salida.</small>
+</p> 
 
         <p>
             <label>Stock mínimo:
