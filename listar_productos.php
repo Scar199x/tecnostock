@@ -48,6 +48,9 @@ if ($busqueda !== '') {
 </head>
 <body>
     <h1>Productos registrados</h1>
+    <?php if (isset($_GET['actualizado'])): ?>
+    <p>Producto actualizado correctamente.</p>
+<?php endif; ?>
 <form action="listar_productos.php" method="get">
     <label for="buscar">Buscar por nombre, código o categoría:</label>
 
