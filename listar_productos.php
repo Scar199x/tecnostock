@@ -50,8 +50,18 @@ if ($busqueda !== '') {
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
     <title>Productos registrados | TecnoStock</title>
+
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+    <header class="encabezado">
+        <div class="encabezado-interior">
+            <p class="marca">TecnoStock</p>
+            <p class="lema">Tu inventario, en orden</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
     <h1>Productos registrados</h1>
     <p>
     Usuario:
@@ -92,7 +102,8 @@ if ($busqueda !== '') {
         <p>Producto guardado correctamente.</p>
     <?php endif; ?>
 
-    <table border="1">
+    <div class="tabla-contenedor">
+    <table>
         <thead>
             <tr>
                 <th>Código</th>
@@ -141,14 +152,11 @@ if ($busqueda !== '') {
                         <?= (int) $producto['stock_actual'] ?>
                     </td>
                     <td>
-                        <?php if (
-                            $producto['stock_actual']
-                            < $producto['stock_minimo']
-                        ): ?>
-                            Stock bajo
-                        <?php else: ?>
-                            Disponible
-                        <?php endif; ?>
+                       <?php if ($producto['stock_actual'] < $producto['stock_minimo']): ?>
+    <span class="estado estado-bajo">Stock bajo</span>
+<?php else: ?>
+    <span class="estado estado-disponible">Disponible</span>
+<?php endif; ?>
                     </td>
                   <td>
     <a href="editar_producto.php?id=<?= (int)$producto['id_producto'] ?>">
@@ -171,15 +179,21 @@ if ($busqueda !== '') {
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
+<nav class="acciones-principales" aria-label="Acciones del inventario">
+    <a href="nuevo_producto.php" class="boton">
+        Registrar producto
+    </a>
 
-    <p>
-        <a href="nuevo_producto.php">Registrar otro producto</a>
-    </p>
-    <p>
-    <a href="nuevo_movimiento.php">Registrar entrada o salida</a>
-</p>
-<p>
-    <a href="listar_movimientos.php">Ver historial de movimientos</a>
-</p> 
+    <a href="nuevo_movimiento.php" class="boton boton-secundario">
+        Registrar entrada o salida
+    </a>
+
+    <a href="listar_movimientos.php" class="boton boton-secundario">
+        Ver historial
+    </a>
+</nav>
+   
+ </main>
 </body>
 </html> 

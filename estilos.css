@@ -1,0 +1,307 @@
+/* Colores generales */
+:root {
+    --fondo: #F4F5F8;
+    --superficie: #FFFFFF;
+    --principal: #78549A;
+    --principal-oscuro: #62417F;
+    --borde: #DDE2EA;
+    --texto: #343442;
+    --texto-suave: #687080;
+    --celeste: #E5F1FA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Cabecera */
+.encabezado {
+    padding: 24px;
+    background: var(--superficie);
+    color: var(--texto);
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado-interior {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.marca {
+    margin: 0;
+    color: var(--principal);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.lema {
+    margin: 2px 0 0;
+    color: var(--texto-suave);
+}
+
+/* Contenido */
+.contenedor {
+    width: calc(100% - 32px);
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 28px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(52, 52, 66, 0.06);
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+a {
+    color: var(--principal-oscuro);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--principal);
+}
+
+/* Formularios */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+input:not([type="hidden"]),
+select,
+textarea {
+    max-width: 100%;
+    padding: 9px 12px;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid #BAC3CF;
+    border-radius: 8px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid #E7DCF1;
+    border-color: var(--principal);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Botones */
+button,
+.boton {
+    display: inline-block;
+    padding: 9px 16px;
+    background: var(--principal);
+    color: white;
+    border: 1px solid var(--principal);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.boton:hover {
+    background: var(--principal-oscuro);
+    color: white;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #B59ACE;
+    outline-offset: 3px;
+}
+
+.boton-secundario {
+    background: var(--superficie);
+    color: var(--principal-oscuro);
+    border-color: var(--borde);
+}
+
+.boton-secundario:hover {
+    background: var(--celeste);
+    color: var(--principal-oscuro);
+}
+
+.acciones-principales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Tablas */
+.tabla-contenedor {
+    margin: 22px 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 13px 12px;
+    border: 0;
+    border-bottom: 1px solid #E8ECF1;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: var(--celeste);
+    color: #354C60;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background: #F2F8FC;
+}
+
+td form {
+    display: inline;
+}
+
+td button {
+    margin-left: 6px;
+    padding: 5px 9px;
+    background: var(--superficie);
+    color: #934361;
+    border-color: #E2BDCC;
+    font-size: 13px;
+}
+
+td button:hover {
+    background: #FBEEF3;
+    color: #78354E;
+}
+
+/* Indicadores de stock */
+.estado {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estado-bajo {
+    background: #FBEAF0;
+    color: #923B5B;
+}
+
+.estado-disponible {
+    background: #E8F3ED;
+    color: #32664B;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 600px) {
+    .encabezado {
+        padding: 18px;
+    }
+
+    .contenedor {
+        margin: 20px auto;
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    input:not([type="hidden"]),
+    select,
+    textarea {
+        width: 100%;
+    }
+
+    form button {
+        margin-top: 8px;
+    }
+}
+/* Fondo lavanda */
+body {
+    min-height: 100vh;
+    background: #EDE6F4;
+}
+
+/* Cabecera lila */
+.encabezado {
+    background: #D4BCE8;
+    border-bottom: 3px solid #B594CF;
+}
+
+.marca {
+    color: #54346F;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.lema {
+    color: #4F4964;
+}
+
+/* Tarjeta con un detalle violeta */
+.contenedor {
+    border: 1px solid #CDBDDF;
+    border-top: 5px solid #9670B5;
+    box-shadow: 0 8px 26px rgba(92, 64, 125, 0.12);
+}
+
+h1 {
+    color: #583974;
+}
+
+/* Celeste más visible en la tabla */
+th {
+    background: #CDE6F5;
+    color: #334D63;
+}
+
+tbody tr:nth-child(even) {
+    background: #F5F0FA;
+}
+
+tbody tr:hover {
+    background: #EAF3FB;
+}
+
+/* Botones secundarios con color */
+.boton-secundario {
+    background: #E3EFF9;
+    color: #50436B;
+    border-color: #BDD3E7;
+}
+
+.boton-secundario:hover {
+    background: #D2E5F4;
+    color: #46345F;
+}
+
