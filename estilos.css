@@ -432,5 +432,29 @@ tbody tr:hover {
 .historial-vacio {
     margin-top: 24px;
 }
+/* Logo de TecnoStock */
+.logo {
+    display: block;
+    width: 360px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+}
+/* Lema junto al logo */
+.encabezado .logo {
+    margin-bottom: 0;
+}
 
-
+.encabezado .lema {
+    width: 360px;
+    max-width: 100%;
+    margin: -18px 0 0;
+    text-align: center;
+    color: #54346f;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}

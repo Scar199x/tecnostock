@@ -15,12 +15,21 @@ $categorias = $pdo->query(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Nuevo producto | TecnoStock</title>
-    <link rel="stylesheet" href="estilos.css">
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous">
+<link rel="stylesheet" href="estilos.css">
+
 </head>
 <body>
     <header class="encabezado">
         <div class="encabezado-interior">
-            <p class="marca">TecnoStock</p>
+
+            <img src="imagenes/logo-tecnostock-nuevo.png"
+     alt="TecnoStock"
+     class="logo">
             <p class="lema">Tu inventario, en orden</p>
         </div>
     </header>
@@ -91,8 +100,8 @@ $categorias = $pdo->query(
                        required>
             </div>
 
-            <div class="grupo-stock">
-                <div class="campo">
+            <div class="row">
+                <div class="campo col-12 col-md-6">
                     <label for="stock_actual">Stock inicial</label>
                     <input type="number"
                            id="stock_actual"
@@ -103,7 +112,7 @@ $categorias = $pdo->query(
                            required>
                 </div>
 
-                <div class="campo">
+                <div class="campo col-12 col-md-6"> 
                     <label for="stock_minimo">Stock mínimo</label>
                     <input type="number"
                            id="stock_minimo"

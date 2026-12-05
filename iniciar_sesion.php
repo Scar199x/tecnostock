@@ -53,12 +53,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Iniciar sesión | TecnoStock</title>
+      <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body class="pagina-acceso">
     <header class="encabezado">
         <div class="encabezado-interior">
-            <p class="marca">TecnoStock</p>
+            <img src="imagenes/logo-tecnostock-nuevo.png"
+     alt="TecnoStock"
+     class="logo">
             <p class="lema">Tu inventario, en orden</p>
         </div>
     </header>

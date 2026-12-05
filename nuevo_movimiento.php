@@ -19,12 +19,19 @@ if (empty($_SESSION['token_movimiento'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Registrar movimiento | TecnoStock</title>
+     <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
     <header class="encabezado">
         <div class="encabezado-interior">
-            <p class="marca">TecnoStock</p>
+            <img src="imagenes/logo-tecnostock-nuevo.png"
+     alt="TecnoStock"
+     class="logo">
             <p class="lema">Tu inventario, en orden</p>
         </div>
     </header>
@@ -77,8 +84,8 @@ if (empty($_SESSION['token_movimiento'])) {
                 </select>
             </div>
 
-            <div class="grupo-stock">
-                <div class="campo">
+            <div class="row">
+                <div class="campo col-12 col-md-6">
                     <label for="tipo">Tipo de movimiento</label>
                     <select id="tipo" name="tipo" required>
                         <option value="">Selecciona una opción</option>
@@ -87,7 +94,7 @@ if (empty($_SESSION['token_movimiento'])) {
                     </select>
                 </div>
 
-                <div class="campo">
+                <div class="campo col-12 col-md-6">
                     <label for="cantidad">Cantidad</label>
                     <input type="number"
                            id="cantidad"
