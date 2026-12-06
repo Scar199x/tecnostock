@@ -113,7 +113,7 @@ CREATE TABLE `producto` (
 
 LOCK TABLES `producto` WRITE;
 /*!40000 ALTER TABLE `producto` DISABLE KEYS */;
-INSERT INTO `producto` VALUES (1,'AUD-001','Audífonos con cable','Audífonos con conexión de 3,5 mm',5990.00,10,3,1,1),(2,'ALM-001','Pendrive 32 GB','Memoria USB de 32 GB',6980.00,4,5,1,2),(4,'TEST-001','Prueba producto','prueba!!!!!!!',100.00,1,0,0,1);
+INSERT INTO `producto` VALUES (1,'AUD-001','Audífonos con cable','Audífonos con conexión de 3,5 mm',5990.00,10,3,1,1),(2,'ALM-001','Pendrive 32 GB','Memoria USB de 32 GB',6990.00,4,5,1,2),(4,'TEST-001','Prueba producto','prueba!!!!!!!',100.00,1,0,0,1);
 /*!40000 ALTER TABLE `producto` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -155,4 +155,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-05 17:37:29
+-- Dump completed on 2026-12-05 21:03:17
